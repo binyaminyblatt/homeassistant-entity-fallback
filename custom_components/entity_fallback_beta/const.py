@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-DOMAIN = "entity_fallback"
+DOMAIN = "entity_fallback_beta"
 ISSUE_TRACKER = (
     "https://github.com/miguelangel-nubla/homeassistant-entity-fallback/issues"
 )

@@ -1,6 +1,6 @@
 {
-  "domain": "entity_fallback",
-  "name": "Entity Fallback",
+  "domain": "entity_fallback_beta",
+  "name": "Entity Fallback Beta",
   "after_dependencies": [
     "conversation",
     "stt"
