@@ -23,6 +23,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import intent
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.restore_state import ExtraStoredData
+from homeassistant.helpers.template import Template
 from homeassistant.util import language as language_util
 
 from .chain import Chain, EngineConfig, describe
@@ -177,6 +178,17 @@ class FallbackConversation(ConversationEntity):
     ) -> ConversationResult:
         """Return the answer of the first agent that gives one."""
         chain = self._chain
+        if chain.prompt:
+            rendered = str(
+                Template(chain.prompt, self.hass).async_render(parse_result=False)
+            ).strip()
+            if rendered:
+                merged = (
+                    f"{rendered}\n\n{user_input.extra_system_prompt}"
+                    if user_input.extra_system_prompt
+                    else rendered
+                )
+                user_input = replace(user_input, extra_system_prompt=merged)
         last: _Failed | None = None
         errors: list[str] = []
         for engine in chain.candidates():

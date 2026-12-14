@@ -17,13 +17,15 @@
           "engines": "Engines, in order of preference",
           "timeout": "Timeout",
           "cooldown": "Cooldown",
-          "per_engine": "Review each engine's settings"
+          "per_engine": "Review each engine's settings",
+          "prompt": "System prompt"
         },
         "data_description": {
           "engines": "The first one is the primary. The others are tried in order when it fails. Drag to reorder.",
           "timeout": "Seconds an engine may stay silent once it has its input before the next one is tried.",
           "cooldown": "Seconds a failed engine is skipped before it is tried again.",
-          "per_engine": "Continue to one form per engine to set its language, voice and timeout. When off, the settings each engine already has are kept."
+          "per_engine": "Continue to one form per engine to set its language, voice and timeout. When off, the settings each engine already has are kept.",
+          "prompt": "Optional Jinja2 template rendered and passed to every conversation agent in this chain via extra_system_prompt."
         }
       },
       "stt": {
@@ -33,13 +35,15 @@
           "engines": "Engines, in order of preference",
           "timeout": "Timeout",
           "cooldown": "Cooldown",
-          "per_engine": "Review each engine's settings"
+          "per_engine": "Review each engine's settings",
+          "prompt": "System prompt"
         },
         "data_description": {
           "engines": "The first one is the primary. The others are tried in order when it fails. Drag to reorder.",
           "timeout": "Seconds an engine may stay silent once it has its input before the next one is tried.",
           "cooldown": "Seconds a failed engine is skipped before it is tried again.",
-          "per_engine": "Continue to one form per engine to set its language, voice and timeout. When off, the settings each engine already has are kept."
+          "per_engine": "Continue to one form per engine to set its language, voice and timeout. When off, the settings each engine already has are kept.",
+          "prompt": "Optional Jinja2 template rendered and passed to every conversation agent in this chain via extra_system_prompt."
         }
       },
       "conversation": {
@@ -49,13 +53,15 @@
           "engines": "Engines, in order of preference",
           "timeout": "Timeout",
           "cooldown": "Cooldown",
-          "per_engine": "Review each engine's settings"
+          "per_engine": "Review each engine's settings",
+          "prompt": "System prompt"
         },
         "data_description": {
           "engines": "The first one is the primary. The others are tried in order when it fails. Drag to reorder.",
           "timeout": "Seconds an agent may take to show a first sign of life (the start of its answer, or all of it) before the next one is tried.",
           "cooldown": "Seconds a failed engine is skipped before it is tried again.",
-          "per_engine": "Continue to one form per engine to set its language, voice and timeout. When off, the settings each engine already has are kept."
+          "per_engine": "Continue to one form per engine to set its language, voice and timeout. When off, the settings each engine already has are kept.",
+          "prompt": "Optional Jinja2 template rendered and passed to every agent in this chain via extra_system_prompt."
         }
       },
       "engine": {
@@ -90,13 +96,15 @@
           "engines": "Engines, in order of preference",
           "timeout": "Timeout",
           "cooldown": "Cooldown",
-          "per_engine": "Review each engine's settings"
+          "per_engine": "Review each engine's settings",
+          "prompt": "System prompt"
         },
         "data_description": {
           "engines": "The first one is the primary. The others are tried in order when it fails. Drag to reorder.",
           "timeout": "Seconds an engine may stay silent once it has its input before the next one is tried.",
           "cooldown": "Seconds a failed engine is skipped before it is tried again.",
-          "per_engine": "Continue to one form per engine to set its language, voice and timeout. When off, the settings each engine already has are kept."
+          "per_engine": "Continue to one form per engine to set its language, voice and timeout. When off, the settings each engine already has are kept.",
+          "prompt": "Optional Jinja2 template rendered and passed to every conversation agent in this chain via extra_system_prompt."
         }
       },
       "engine": {

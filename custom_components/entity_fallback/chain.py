@@ -20,6 +20,7 @@ from .const import (
     CONF_LANGUAGE,
     CONF_OPTIONS,
     CONF_OVERRIDES,
+    CONF_PROMPT,
     CONF_TIMEOUT,
     DEFAULT_COOLDOWN,
     KINDS,
@@ -78,6 +79,7 @@ class Chain:
             for entity_id in conf.get(CONF_ENGINES, [])
         ]
         self.cooldown = float(conf.get(CONF_COOLDOWN, DEFAULT_COOLDOWN))
+        self.prompt: str | None = (conf.get(CONF_PROMPT) or "").strip() or None
 
         self.served_by: str | None = None
         self.served_at: str | None = None

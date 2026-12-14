@@ -14,6 +14,7 @@ CONF_ENGINES = "engines"
 CONF_TIMEOUT = "timeout"
 CONF_COOLDOWN = "cooldown"
 CONF_OVERRIDES = "overrides"
+CONF_PROMPT = "prompt"
 
 # Per-engine override keys.
 CONF_LANGUAGE = "language"

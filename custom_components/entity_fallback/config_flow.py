@@ -28,6 +28,7 @@ from homeassistant.helpers.selector import (
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
+    TemplateSelector,
     TextSelector,
 )
 
@@ -38,6 +39,7 @@ from .const import (
     CONF_LANGUAGE,
     CONF_OPTIONS,
     CONF_OVERRIDES,
+    CONF_PROMPT,
     CONF_TIMEOUT,
     DEFAULT_COOLDOWN,
     DOMAIN,
@@ -97,6 +99,10 @@ def _schema(kind: str, current: dict[str, Any], with_name: bool) -> probatio.Sch
             probatio.Required(CONF_PER_ENGINE, default=False): BooleanSelector(),
         }
     )
+    if kind == "conversation":
+        fields[
+            probatio.Optional(CONF_PROMPT, default=current.get(CONF_PROMPT, ""))
+        ] = TemplateSelector()
     return probatio.Schema(fields)
 
 
@@ -123,19 +129,21 @@ def _validate(
         errors[CONF_ENGINES] = "nested_fallback"
 
     overrides: dict[str, Any] = current.get(CONF_OVERRIDES) or {}
-    return (
-        {
-            CONF_ENGINES: engines,
-            CONF_TIMEOUT: user_input[CONF_TIMEOUT],
-            CONF_COOLDOWN: user_input[CONF_COOLDOWN],
-            CONF_OVERRIDES: {
-                entity_id: override
-                for entity_id, override in overrides.items()
-                if entity_id in engines
-            },
+    cleaned: dict[str, Any] = {
+        CONF_ENGINES: engines,
+        CONF_TIMEOUT: user_input[CONF_TIMEOUT],
+        CONF_COOLDOWN: user_input[CONF_COOLDOWN],
+        CONF_OVERRIDES: {
+            entity_id: override
+            for entity_id, override in overrides.items()
+            if entity_id in engines
         },
-        errors,
-    )
+    }
+    if CONF_PROMPT in user_input:
+        cleaned[CONF_PROMPT] = (user_input.get(CONF_PROMPT) or "").strip()
+    elif CONF_PROMPT in current:
+        cleaned[CONF_PROMPT] = current[CONF_PROMPT]
+    return cleaned, errors
 
 
 def _live_entity(hass: HomeAssistant, kind: str, entity_id: str) -> Entity | None:

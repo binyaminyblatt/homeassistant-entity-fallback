@@ -125,6 +125,7 @@ class FakeAgent(conversation.ConversationEntity):
         self.mode = mode
         self._languages = languages or "*"
         self.asked: list[tuple[str, str, list[str]]] = []
+        self.extra_system_prompts: list[str | None] = []
         self.prepared: list[str | None] = []
         self.release = asyncio.Event()
 
@@ -139,6 +140,7 @@ class FakeAgent(conversation.ConversationEntity):
         # What it was asked, in which language, and what it could read before.
         seen = [f"{c.role}:{c.content}" for c in chat_log.content[1:]]
         self.asked.append((user_input.text, user_input.language, seen))
+        self.extra_system_prompts.append(user_input.extra_system_prompt)
         response = intent.IntentResponse(language=user_input.language)
         if self.mode == "fail":
             raise HomeAssistantError("connection refused")
@@ -976,6 +978,33 @@ async def test_conversation_prepares_every_agent(hass: HomeAssistant) -> None:
         hass, "conversation.conversation_voice_fallback", "es"
     )
     assert primary.prepared == backup.prepared == ["es"]
+
+
+async def test_conversation_renders_and_merges_chain_prompt(
+    hass: HomeAssistant,
+) -> None:
+    """A chain prompt template is rendered and passed via extra_system_prompt."""
+    primary, backup = FakeAgent("primary", "fail"), FakeAgent("backup")
+    await _setup(
+        hass,
+        "conversation",
+        [primary, backup],
+        prompt="You are {{ 'Butler' }}.",
+    )
+
+    await _ask(hass, "hola")
+    assert backup.extra_system_prompts == ["You are Butler."]
+
+    await conversation.async_converse(
+        hass,
+        "hola",
+        None,
+        Context(),
+        language="es",
+        agent_id="conversation.conversation_voice_fallback",
+        extra_system_prompt="Caller context.",
+    )
+    assert backup.extra_system_prompts[-1] == "You are Butler.\n\nCaller context."
 
 
 # --- Config flow -----------------------------------------------------------
